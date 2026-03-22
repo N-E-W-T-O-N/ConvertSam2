@@ -1,0 +1,29 @@
+[project]
+name = "convertsam2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cudart>=1.0.1",
+    "matplotlib>=3.10.8",
+    "numpy>=1.24.4",
+    "nvtx>=0.2.14",
+    "onnx>=1.20.0",
+    "onnxruntime-gpu>=1.23.2",
+    "onnxscript>=0.5.7",
+    "sam-2",
+    "torch>=2.9.1",
+    "torchvision>=0.24.1",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+xformers = {index = "pytorch"}
+sam-2 = { path = "../sam2" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
